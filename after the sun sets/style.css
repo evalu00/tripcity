@@ -1,0 +1,200 @@
+@font-face {
+  font-family: "Hershey";
+  src: url("fonts/Hershey-Noailles-timesb.woff") format("woff");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hershey Astrology";
+  src: url("fonts/Hershey-Noailles-astrology0.5.woff") format("woff");
+  font-display: swap;
+}
+
+
+/* general */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: #101010;
+  color: #f5f1ed;
+  font-family: "Hershey", monospace;
+}
+
+button {
+  font: inherit;
+}
+
+
+/* page */
+
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 7vh 4vw 5vh;
+}
+
+
+/* back button */
+
+.retrace {
+  position: absolute;
+  top: 7vh;
+  left: 4vw;
+  padding: 0.55em 1.2em;
+  border: 1px solid #f5f1ed;
+  border-radius: 50px;
+  background: transparent;
+  color: #f5f1ed;
+  font-size: clamp(10px, 1vw, 18px);
+  font-style: italic;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.retrace:hover {
+  background: #f5f1ed;
+  color: #101010;
+}
+
+
+/* story */
+
+.story {
+  width: 70%;
+  max-width: 900px;
+  margin: auto 0;
+  text-align: center;
+}
+
+.story h1 {
+  margin: 0 0 4vh;
+  font-family: "Hershey Astrology", serif;
+  font-size: clamp(24px, 2.8vw, 52px);
+  font-weight: normal;
+}
+
+.star {
+  margin-bottom: 6vh;
+  color: #dbb750;
+  font-size: clamp(12px, 1.15vw, 22px);
+  letter-spacing: 0.16em;
+}
+
+.story p {
+  margin: 0 0 3vh;
+  font-size: clamp(11px, 1.12vw, 21px);
+  line-height: 1.45;
+}
+
+.story p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* buttons */
+
+.choices {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 58%;
+  max-width: 1000px;
+  gap: 3vw;
+  margin-bottom: 10vh;
+}
+
+.choices.single {
+  justify-content: center;
+}
+
+.choice-area {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 8vh;
+}
+
+.choice {
+  padding: 0.5em 1.1em;
+  border: 1px solid #dbb750;
+  border-radius: 50px;
+  background: transparent;
+  color: #dbb750;
+  font-size: clamp(11px, 1.1vw, 20px);
+  font-style: italic;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.choice-area:hover .choice,
+.choice:focus-visible {
+  background: #dbb750;
+  color: #101010;
+  transform: scale(1.04);
+}
+
+.choice:focus-visible,
+.retrace:focus-visible {
+  outline: 2px solid #f5f1ed;
+  outline-offset: 3px;
+}
+
+
+/* sound label */
+
+.sound-label {
+  position: absolute;
+  right: 4vw;
+  bottom: 4vh;
+  font-size: clamp(9px, 0.75vw, 14px);
+  letter-spacing: 0.04em;
+}
+
+
+/* ending page */
+
+.page.home {
+  background: #dbb750;
+  color: #211c10;
+}
+
+.home .star {
+  color: #fffaf0;
+}
+
+.home .retrace {
+  border-color: #211c10;
+  color: #211c10;
+}
+
+.home .retrace:hover {
+  background: #211c10;
+  color: #fffaf0;
+}
+
+.home .choice {
+  background: #fffaf0;
+  border-color: #fffaf0;
+  color: #b08a2b;
+}
+
+.home .choice-area:hover .choice {
+  background: #211c10;
+  border-color: #211c10;
+  color: #fffaf0;
+}
